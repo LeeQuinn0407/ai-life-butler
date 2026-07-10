@@ -6,7 +6,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const OpenAI = require('openai');
 
-const PORT = process.env.PORT || 9000;
+const PORT = 8080;
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY || '';
 const MONGODB_URI = process.env.MONGODB_URI || '';
 const MEMORY_FILE = path.join(__dirname, 'memory.json');
