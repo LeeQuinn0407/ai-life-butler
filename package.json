@@ -1,0 +1,21 @@
+{
+  "name": "ai-life-butler",
+  "version": "1.0.0",
+  "description": "AI 生活管家 - 永不过目不忘的个人助手",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "mongoose": "^9.7.4",
+    "multer": "^2.2.0",
+    "openai": "^6.46.0"
+  }
+}
