@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#4A90D9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🤖%3C/text%3E%3C/svg%3E">
+  <title>AI 生活管家</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <header id="header">
+      <div class="header-left">
+        <span class="avatar">🤖</span>
+        <div class="header-info">
+          <h1>生活管家</h1>
+          <span class="memory-badge" id="memoryBadge">0 条记忆</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="synthesizeBtn" class="icon-btn" title="串联灵感">🔗</button>
+        <button id="infoBtn" class="icon-btn" title="关于">ⓘ</button>
+      </div>
+    </header>
+
+    <!-- 聊天区域 -->
+    <div id="chatContainer">
+      <div id="messages">
+        <!-- 欢迎消息 -->
+        <div class="message ai">
+          <div class="avatar">🤖</div>
+          <div class="bubble">
+            <p>你好呀！我是你的 AI 生活管家 🎉</p>
+            <p>你可以：</p>
+            <ul>
+              <li>📝 发文字记录购物、灵感、想法</li>
+              <li>📷 拍照发商品小票、物品照片</li>
+              <li>📊 问我分析消费数据、推荐品牌</li>
+              <li>🔗 说"串联灵感"帮你整理想法</li>
+            </ul>
+            <p class="hint">我会永远记住你说的事，不会忘记哦！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 输入区域 -->
+    <div id="inputArea">
+      <button id="imageBtn" class="input-icon-btn" title="拍照/选图">📷</button>
+      <div id="inputWrapper">
+        <div id="imagePreview" class="hidden">
+          <img id="previewImg" alt="">
+          <button id="removeImageBtn">&times;</button>
+        </div>
+        <textarea id="messageInput" rows="1" placeholder="记录你的生活..." maxlength="5000"></textarea>
+      </div>
+      <button id="sendBtn" class="send-btn" disabled>
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+
+    <!-- 隐藏的文件输入 -->
+    <input type="file" id="imageInput" accept="image/*" capture="environment" hidden>
+    
+    <!-- 隐藏的照片输入（调用相机） -->
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+  </div>
+
+  <!-- 信息弹窗 -->
+  <div id="infoModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>🤖 AI 生活管家</h2>
+      <div class="modal-body">
+        <p><strong>你的私人记忆管家</strong></p>
+        <ul>
+          <li>✅ 永久记忆，永不忘记</li>
+          <li>✅ 支持文字 + 图片</li>
+          <li>✅ 分析消费数据</li>
+          <li>✅ 串联零散灵感</li>
+        </ul>
+        <hr>
+        <p class="small">由 DeepSeek 驱动</p>
+        <p class="small" id="memoryStatus">已记录 0 条记忆</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
