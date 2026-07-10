@@ -1,0 +1,6 @@
+﻿#!/bin/bash
+# 腾讯云 SCF Web Function 启动脚本
+export PATH="./node_modules/.bin:"
+
+# 启动服务器
+exec node server.js
